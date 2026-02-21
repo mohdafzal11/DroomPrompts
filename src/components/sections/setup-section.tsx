@@ -1,149 +1,176 @@
 "use client"
 
-import { useState } from "react"
-import { Check, Copy } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { ChevronRight } from "lucide-react"
 
-const CODE_EXAMPLES = [
+const codeStyle: React.CSSProperties = {
+  fontSize: "12px",
+  border: "1px solid hsl(var(--border))",
+  backgroundColor: "hsl(var(--muted))",
+  padding: "10px",
+  borderRadius: "5px",
+  overflowX: "auto",
+  maxWidth: "100%",
+  margin: 0,
+  fontFamily: "monospace",
+  color: "hsl(var(--foreground))",
+  display: "block",
+  whiteSpace: "pre-wrap",
+  wordBreak: "break-all",
+}
+
+const ROW_ONE = [
   {
     label: "Light Mode",
-    code: `<!-- Add the PromptPush script -->
-<script src="https://cdn.promptpush.ai/promptpush.js"></script>
-
-<!-- Add a PromptPush button -->
-<div class="promptpush"
-  data-theme="light"
-  data-url="https://yoursite.com/page">
-</div>`,
+    buttonProps: {
+      "data-droomdroom": "true",
+      "data-droomdroom-theme": "light",
+      "data-droomdroom-text": "Summarize (Light Mode)",
+      "data-droomdroom-style": "dropdown",
+    },
+    code: `<span data-droomdroom="true" data-droomdroom-theme="light" data-droomdroom-style="dropdown"></span>`,
   },
   {
     label: "Dark Mode",
-    code: `<!-- Add the PromptPush script -->
-<script src="https://cdn.promptpush.ai/promptpush.js"></script>
-
-<!-- Add a PromptPush button (dark) -->
-<div class="promptpush"
-  data-theme="dark"
-  data-url="https://yoursite.com/page">
-</div>`,
+    buttonProps: {
+      "data-droomdroom": "true",
+      "data-droomdroom-theme": "dark",
+      "data-droomdroom-text": "Summarize (Dark Mode)",
+      "data-droomdroom-style": "dropdown",
+    },
+    code: `<span data-droomdroom="true" data-droomdroom-theme="dark" data-droomdroom-style="dropdown"></span>`,
   },
   {
-    label: "Custom Text",
-    code: `<!-- Add the PromptPush script -->
-<script src="https://cdn.promptpush.ai/promptpush.js"></script>
+    label: "Dark Mode",
+    buttonProps: {
+      "data-droomdroom": "true",
+      "data-droomdroom-theme": "dark",
+      "data-droomdroom-text": "Quick Summary",
+      "data-droomdroom-style": "dropdown",
+    },
+    code: `<span data-droomdroom="true" data-droomdroom-theme="dark" data-droomdroom-text="Summarize this Page" data-droomdroom-style="dropdown"></span>`,
+  },
+]
 
-<!-- Custom button text -->
-<div class="promptpush"
-  data-theme="light"
-  data-text="Ask AI about this article"
-  data-url="https://yoursite.com/page">
-</div>`,
+const ROW_TWO = [
+  {
+    label: "Custom Text",
+    buttonProps: {
+      "data-droomdroom": "true",
+      "data-droomdroom-theme": "light",
+      "data-droomdroom-text": "Custom Text",
+      "data-droomdroom-style": "dropdown",
+    },
+    code: `<span data-droomdroom="true" data-droomdroom-theme="light" data-droomdroom-style="dropdown"></span>`,
   },
   {
     label: "Custom Prompt",
-    code: `<!-- Add the PromptPush script -->
-<script src="https://cdn.promptpush.ai/promptpush.js"></script>
-
-<!-- Custom prompt -->
-<div class="promptpush"
-  data-theme="light"
-  data-prompt="Summarize this page and suggest 3 related topics"
-  data-url="https://yoursite.com/page">
-</div>`,
+    buttonProps: {
+      "data-droomdroom": "true",
+      "data-droomdroom-theme": "dark",
+      "data-droomdroom-text": "Get a Summary of Pricing",
+      "data-droomdroom-style": "dropdown",
+    },
+    code: `<span data-droomdroom="true" data-droomdroom-theme="light" data-droomdroom-text="Summarize this Page" data-droomdroom-style="dropdown"></span>`,
   },
   {
     label: "Custom Services",
-    code: `<!-- Add the PromptPush script -->
-<script src="https://cdn.promptpush.ai/promptpush.js"></script>
-
-<!-- Choose specific AI services -->
-<div class="promptpush"
-  data-theme="light"
-  data-services="chatgpt,claude,perplexity"
-  data-url="https://yoursite.com/page">
-</div>`,
+    buttonProps: {
+      "data-droomdroom": "true",
+      "data-droomdroom-theme": "dark",
+      "data-droomdroom-style": "dropdown",
+      "data-droomdroom-services": "chatgpt,grok",
+    },
+    code: `<span data-droomdroom="true" data-droomdroom-theme="light" data-droomdroom-text="Summarize this Page" data-droomdroom-style="dropdown"></span>`,
   },
 ]
 
 export function SetupSection() {
-  const [activeTab, setActiveTab] = useState(0)
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(CODE_EXAMPLES[activeTab].code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
   return (
     <section id="setup" className="py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Add PromptPush with Two Lines of Code
+        {/* Section header */}
+        <div className="mb-12 text-center">
+          <h2 className="text-3xl font-black tracking-tight md:text-4xl" style={{ letterSpacing: "-0.02em" }}>
+            Add DroomDroom with two lines of code
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            PromptPush is a customizable JavaScript/HTML snippet that you can
-            embed on any page.
+          <p className="mx-auto mt-3 max-w-2xl text-lg text-muted-foreground">
+            DroomDroom is a customizable JavaScript/HTML snippet that you can embed on any page.
           </p>
         </div>
 
-        <div className="mx-auto mt-12 max-w-3xl">
-          <div className="mb-4 flex flex-wrap gap-2">
-            {CODE_EXAMPLES.map((example, index) => (
-              <button
-                key={example.label}
-                onClick={() => {
-                  setActiveTab(index)
-                  setCopied(false)
-                }}
-                className={cn(
-                  "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-                  activeTab === index
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {example.label}
-              </button>
-            ))}
-          </div>
+        {/* Step 1 */}
+        <div className="mb-8 text-center">
+          <p className="mb-3 text-muted-foreground">
+            <strong>Step 1:</strong> Add the JavaScript to the{" "}
+            <code className="rounded bg-muted px-1 py-0.5 text-sm">&lt;body&gt;</code>{" "}
+            of your page:
+          </p>
+          <pre
+            style={{
+              ...codeStyle,
+              width: "50%",
+              marginLeft: "auto",
+              marginRight: "auto",
+              maxWidth: "650px",
+              marginTop: "1rem",
+            }}
+          >
+            <code>{`<script src="https://droomdroom.com/scripts/1.0.0/droomdroom.js"></script>`}</code>
+          </pre>
+        </div>
 
-          <div className="relative">
-            <pre className="overflow-x-auto rounded-lg border bg-muted/50 p-6">
-              <code className="text-sm leading-relaxed">
-                {CODE_EXAMPLES[activeTab].code}
-              </code>
-            </pre>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute right-3 top-3"
-              onClick={handleCopy}
-            >
-              {copied ? (
-                <Check className="h-4 w-4 text-green-500" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
-              <span className="sr-only">Copy code</span>
-            </Button>
-          </div>
+        {/* Step 2 label */}
+        <div className="mb-6 text-center">
+          <p className="text-muted-foreground">
+            <strong>Step 2:</strong> Choose a style and options:
+          </p>
+        </div>
 
-          <div className="mt-8 text-center">
-            <p className="text-sm text-muted-foreground">
-              Enter your email to get notified about new features and updates.
-            </p>
-            <div className="mx-auto mt-4 flex max-w-sm gap-2">
-              <input
-                type="email"
-                placeholder="you@example.com"
-                className="flex-1 rounded-md border bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-              />
-              <Button>Subscribe</Button>
+        {/* Row 1: Light, Dark, Dark */}
+        <div className="mb-10 grid grid-cols-1 gap-6 text-center md:grid-cols-3">
+          {ROW_ONE.map((item, i) => (
+            <div key={i} className="flex flex-col items-center gap-3">
+              {/* Live button */}
+              <span {...item.buttonProps} />
+              <h2 className="text-xl font-bold">{item.label}</h2>
+              <pre style={codeStyle}>
+                <code>{item.code}</code>
+              </pre>
             </div>
-          </div>
+          ))}
+        </div>
+
+        {/* Row 2: Custom Text, Custom Prompt, Custom Services */}
+        <div className="mb-10 grid grid-cols-1 gap-6 text-center md:grid-cols-3">
+          {ROW_TWO.map((item, i) => (
+            <div key={i} className="flex flex-col items-center gap-3">
+              <span {...item.buttonProps} />
+              <h2 className="text-xl font-bold">{item.label}</h2>
+              <pre style={codeStyle}>
+                <code>{item.code}</code>
+              </pre>
+            </div>
+          ))}
+        </div>
+
+        {/* Step 3 */}
+        <div className="mt-8 text-center">
+          <p className="mb-4 text-muted-foreground">
+            <strong>Step 3:</strong> Enter Your Email for Updates:
+          </p>
+          <a
+            href="https://forms.gle/RReL1B5otSPtMC6H8"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-md px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:opacity-90"
+            style={{ backgroundColor: "hsl(176 59% 43%)", maxWidth: "200px" }}
+          >
+            Subscribe to Updates
+            <ChevronRight className="h-4 w-4" />
+          </a>
+          <p className="mt-3 text-sm text-muted-foreground">
+            We&apos;ll send you updates when a new version is released.
+          </p>
         </div>
       </div>
     </section>

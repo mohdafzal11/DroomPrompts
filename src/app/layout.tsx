@@ -8,9 +8,9 @@ import { Footer } from "@/components/layout/footer"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "PromptPush - Drive AI-Powered Engagement From Any Page",
+  title: "DroomDroom - Drive AI-Powered Engagement From Any Page",
   description:
-    "PromptPush buttons open pre-prompted AI chats about your content designed for engagement, discoverability, and SEO.",
+    "DroomDroom buttons open pre-prompted AI chats about your content designed for engagement, discoverability, and SEO.",
 }
 
 export default function RootLayout({
@@ -23,8 +23,7 @@ export default function RootLayout({
       <body className={`${inter.className} antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
           disableTransitionOnChange
         >
           <div className="relative flex min-h-screen flex-col">

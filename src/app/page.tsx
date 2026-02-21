@@ -7,8 +7,8 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <FeaturesSection />
       <SetupSection />
+      <FeaturesSection />
       <FaqSection />
     </>
   )

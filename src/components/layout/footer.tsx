@@ -1,42 +1,47 @@
-import { Separator } from "@/components/ui/separator"
-
 const FOOTER_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Blog", href: "#" },
-  { label: "Contact", href: "#" },
+  { label: "Home", href: "https://droomdroom.com" },
+  { label: "Blog", href: "https://droomdroom.com/blog" },
+  { label: "Contact", href: "https://droomdroom.com/contact" },
 ]
 
 export function Footer() {
   return (
-    <footer className="w-full">
-      <Separator />
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="flex items-center gap-6">
-            {FOOTER_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
+    <>
+      {/* First footer row: links + description */}
+      <footer className="border-t">
+        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[2fr_3fr]">
+            {/* Links column */}
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                DroomDroom
+              </p>
+              <ul className="space-y-2">
+                {FOOTER_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Description column */}
+            <div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                DroomDroom buttons open pre-prompted AI chats about your content designed for engagement,
+                discoverability, and SEO.
+              </p>
+            </div>
           </div>
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} PromptPush
-          </p>
         </div>
-        <div className="mt-4 flex flex-col items-center gap-2 text-center sm:items-start sm:text-left">
-          <p className="max-w-md text-xs text-muted-foreground">
-            PromptPush buttons open pre-prompted AI chats about your content
-            designed for engagement, discoverability, and SEO.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Made with &#10084; in NYC
-          </p>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }
